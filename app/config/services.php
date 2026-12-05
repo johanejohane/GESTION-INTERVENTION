@@ -5,7 +5,8 @@ use flight\database\PdoWrapper;
 use flight\debug\database\PdoQueryCapture;
 use flight\debug\tracy\TracyExtensionLoader;
 use Tracy\Debugger;
-
+use Flight;
+$ds = DIRECTORY_SEPARATOR;
 /*********************************************
  *         FlightPHP Service Setup           *
  *********************************************
@@ -78,7 +79,9 @@ if (Debugger::$showBar === true && php_sapi_name() !== 'cli') {
  *           Database Service Setup           *
  **********************************************/
 // Uncomment and configure the following for your database:
-
+Flight::register('db', function () {
+    return require __DIR__ . '/database.php';
+});
 // MySQL Example:
 // $dsn = 'mysql:host=' . $config['database']['host'] . ';dbname=' . $config['database']['dbname'] . ';charset=utf8mb4';
 
