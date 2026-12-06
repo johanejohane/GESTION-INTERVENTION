@@ -3,45 +3,58 @@
 **Technologies :** Flight PHP · PHP · SQLite avec PDO_SQLITE\
 **Sujet associé :** `Exercice_FlightPHP_SQLite.pdf`
 
+> **Avancement : étapes 0, 1 et 2 terminées** (cases `[x]`). Une case est cochée quand
+> la tâche est livrée et testée. Quelques tâches des étapes 4, 5 et 13 ont été
+> faites en avance pendant l'étape 2 (voir les notes en italique). Les tâches non cochées
+> restent à faire.
+>
+> | Étape | Sujet | État |
+> |------:|-------|------|
+> | 0 | Préparation | ✅ terminée |
+> | 1 | Base de données SQLite | ✅ terminée (requêtes préparées à généraliser) |
+> | 2 | Structure Flight PHP | ✅ terminée |
+> | 3 | Authentification | ⏳ prochaine étape |
+> | 4 à 15 | Autorisation, navigation, formulaires, liste, détail, admin, suppression, tableau de bord, profil, retours, tests, livraison | ⬜ à faire |
+
 Coche les tâches au fur et à mesure. Une fonctionnalité est terminée
 lorsque son cas normal, ses erreurs et ses contrôles d'autorisation ont
 été testés.
 
 ## 0. Préparation
 
--   [ ] Vérifier la version PHP et l'extension `pdo_sqlite`.
--   [ ] Créer le projet et installer/configurer Flight PHP.
--   [ ] Organiser les dossiers : `public/`, `src/Controllers/`,
+-   [x] Vérifier la version PHP et l'extension `pdo_sqlite`.
+-   [x] Créer le projet et installer/configurer Flight PHP.
+-   [x] Organiser les dossiers : `public/`, `src/Controllers/`, *(structure du skeleton : `app/controllers`, `app/models`, `app/views`, `app/utils`, `app/config`)*
     `src/Services/`, `src/Views/`, `config/`, `database/`, `storage/`.
--   [ ] Configurer le point d'entrée public et le serveur web.
--   [ ] Configurer le chemin de la base SQLite.
--   [ ] Ajouter `.gitignore` pour la base locale, les logs et les
+-   [x] Configurer le point d'entrée public et le serveur web.
+-   [x] Configurer le chemin de la base SQLite.
+-   [x] Ajouter `.gitignore` pour la base locale, les logs et les
     fichiers sensibles.
--   [ ] Préparer le README.
+-   [x] Préparer le README. *(squelette fait, à compléter à l'étape 15)*
 
 ## 1. Base de données SQLite
 
--   [ ] Concevoir les tables `users`, `requests`, `comments`,
+-   [x] Concevoir les tables `users`, `requests`, `comments`,
     `request_history`, `password_resets`, `user_settings`.
--   [ ] Définir clés primaires, clés étrangères et contraintes
+-   [x] Définir clés primaires, clés étrangères et contraintes
     `NOT NULL`, `UNIQUE`, `CHECK`.
--   [ ] Ajouter les dates et la suppression logique (`deleted_at`).
--   [ ] Activer `PRAGMA foreign_keys = ON` à chaque connexion.
--   [ ] Créer une connexion PDO réutilisable.
--   [ ] Utiliser des requêtes préparées.
--   [ ] Écrire un script d'initialisation/migration.
--   [ ] Créer des comptes de démonstration pour les trois rôles et des
+-   [x] Ajouter les dates et la suppression logique (`deleted_at`).
+-   [x] Activer `PRAGMA foreign_keys = ON` à chaque connexion.
+-   [x] Créer une connexion PDO réutilisable.
+-   [ ] Utiliser des requêtes préparées. *(en cours : appliqué dans `init.php` et `RequestModel::getDemandeByID`, à généraliser)*
+-   [x] Écrire un script d'initialisation/migration.
+-   [x] Créer des comptes de démonstration pour les trois rôles et des
     demandes de test.
 
 ## 2. Structure Flight PHP
 
--   [ ] Déclarer les routes.
--   [ ] Créer les contrôleurs Auth, Requests, Dashboard, Profile et
+-   [x] Déclarer les routes. *(les routes des étapes suivantes seront ajoutées au fil de l'eau)*
+-   [x] Créer les contrôleurs Auth, Requests, Dashboard, Profile et *(squelettes : la logique vient dans les étapes 3 à 12)*
     Admin.
--   [ ] Créer les helpers de session, permissions, redirections et
+-   [x] Créer les helpers de session, permissions, redirections et
     messages flash.
--   [ ] Créer un layout commun et les vues.
--   [ ] Gérer les erreurs 403, 404 et 500 sans exposer les détails
+-   [x] Créer un layout commun et les vues.
+-   [x] Gérer les erreurs 403, 404 et 500 sans exposer les détails
     techniques.
 
 ## 3. Authentification
@@ -60,26 +73,26 @@ lorsque son cas normal, ses erreurs et ses contrôles d'autorisation ont
 
 ## 4. Autorisation et sécurité
 
--   [ ] Définir les rôles `demandeur`, `technicien`, `admin`.
--   [ ] Créer les contrôles d'authentification et de rôle.
+-   [x] Définir les rôles `demandeur`, `technicien`, `admin`. *(fait à l'étape 2)*
+-   [x] Créer les contrôles d'authentification et de rôle. *(middlewares faits à l'étape 2)*
 -   [ ] Protéger toutes les routes privées côté serveur.
 -   [ ] Vérifier la propriété d'une demande avant lecture/modification.
 -   [ ] Interdire à l'utilisateur de modifier son rôle.
 -   [ ] Vérifier les permissions du technicien et de l'administrateur.
 -   [ ] Ajouter une protection CSRF aux formulaires.
 -   [ ] Échapper les données affichées dans les vues.
--   [ ] Configurer les cookies de session (`HttpOnly`, `SameSite`,
+-   [x] Configurer les cookies de session (`HttpOnly`, `SameSite`, *(fait à l'étape 2)*
     `Secure` en HTTPS).
--   [ ] Ne pas committer les secrets.
+-   [x] Ne pas committer les secrets. *(`config.php` est ignoré par Git)*
 
 ## 5. Navigation
 
--   [ ] Créer la page d'accueil.
--   [ ] Créer un menu adapté au rôle.
--   [ ] Ajouter les liens vers tableau de bord, demandes, profil et
+-   [x] Créer la page d'accueil. *(fait à l'étape 2)*
+-   [x] Créer un menu adapté au rôle. *(fait à l'étape 2)*
+-   [x] Ajouter les liens vers tableau de bord, demandes, profil et *(fait à l'étape 2)*
     administration.
 -   [ ] Ajouter les liens de retour et un fil d'Ariane si nécessaire.
--   [ ] Créer les pages 403 et 404.
+-   [x] Créer les pages 403 et 404. *(fait à l'étape 2)*
 -   [ ] Conserver les paramètres de recherche, filtres et pagination au
     retour.
 -   [ ] Vérifier tous les liens.
@@ -100,7 +113,7 @@ lorsque son cas normal, ses erreurs et ses contrôles d'autorisation ont
 
 ## 7. Liste, recherche et pagination
 
--   [ ] Créer la liste des demandes.
+-   [ ] Créer la liste des demandes. *(version simple faite à l'étape 2, la version complète arrive à l'étape 7)*
 -   [ ] Adapter les résultats au rôle.
 -   [ ] Ajouter la recherche par numéro ou titre.
 -   [ ] Ajouter les filtres par statut et priorité.
@@ -169,14 +182,14 @@ lorsque son cas normal, ses erreurs et ses contrôles d'autorisation ont
 
 ## 13. Retours utilisateur
 
--   [ ] Créer les messages flash de succès et d'erreur.
+-   [x] Créer les messages flash de succès et d'erreur. *(mécanisme fait à l'étape 2, utilisé dans les étapes suivantes)*
 -   [ ] Afficher les erreurs de validation près des champs.
 -   [ ] Ajouter un indicateur de chargement.
 -   [ ] Désactiver le bouton pendant l'envoi.
 -   [ ] Ajouter les états vides.
--   [ ] Ne pas afficher les erreurs SQL/PHP.
+-   [x] Ne pas afficher les erreurs SQL/PHP. *(vérifié en mode production, à revérifier à l'étape 14)*
 -   [ ] Garder les messages assez longtemps pour être lus.
--   [ ] Ne pas utiliser uniquement la couleur pour signaler un état.
+-   [x] Ne pas utiliser uniquement la couleur pour signaler un état. *(le type du message est écrit en toutes lettres)*
 
 ## 14. Tests fonctionnels et sécurité
 

@@ -1,6 +1,17 @@
+# Dépendances
 vendor/
+
+# Éditeurs / outils
 .vscode/
-app/config/config.php
-composer.lock
 .vagrant/
 .runway-creds.json
+.env
+
+# Configuration locale (peut contenir des secrets)
+app/config/config.php
+
+# Base SQLite locale, logs et fichiers générés
+storage/*
+!storage/.gitkeep
+app/log/*
+!app/log/.gitkeep

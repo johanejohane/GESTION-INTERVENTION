@@ -1,5 +1,5 @@
 <?php
-
+$ds = DIRECTORY_SEPARATOR;
 /**********************************************
  *      FlightPHP Skeleton Sample Config      *
  **********************************************
@@ -19,8 +19,15 @@
 // Set your timezone (e.g., 'America/New_York', 'UTC')
 date_default_timezone_set('UTC');
 
+// Environnement : 'development' (Tracy actif, erreurs détaillées) ou 'production'
+// (pages d'erreur génériques, détails écrits dans app/log/error.log).
+// Peut être imposé par la variable d'environnement APP_ENV.
+$appEnv = getenv('APP_ENV') ?: 'development';
+
 // Error reporting level (E_ALL recommended for development)
 error_reporting(E_ALL);
+// Ne jamais afficher les erreurs PHP au visiteur en production
+ini_set('display_errors', $appEnv === 'production' ? '0' : '1');
 
 // Character encoding
 if (function_exists('mb_internal_encoding') === true) {
@@ -49,7 +56,7 @@ $app->path(__DIR__ . $ds . '..' . $ds . '..');
 $app->set('flight.base_url', '/',);           // Base URL for your app. Change if app is in a subdirectory (e.g., '/myapp/')
 $app->set('flight.case_sensitive', false);    // Set true for case sensitive routes. Default: false
 $app->set('flight.log_errors', true);         // Log errors to file. Recommended: true in production
-$app->set('flight.handle_errors', false);     // Let Tracy handle errors if false. Set true to use Flight's error handler
+$app->set('flight.handle_errors', $appEnv === 'production'); // Dev : Tracy gère les erreurs. Production : page 500 générique (errors.php)
 $app->set('flight.views.path', __DIR__ . $ds . '..' . $ds . 'views'); // Path to views/templates
 $app->set('flight.views.extension', '.php');  // View file extension (e.g., '.php', '.latte')
 $app->set('flight.content_length', false);    // Send content length header. Usually false unless required by proxy
@@ -62,10 +69,17 @@ $app->set('csp_nonce', $nonce);
  *           User Configuration               *
  **********************************************/
 return [
+	'app' => [
+		'name' => 'Gestion des interventions',
+		'env'  => $appEnv,
+	],
+
 	/**************************************
 	 *         Database Settings          *
 	 **************************************/
 	'database' => [
+		'driver' => 'sqlite',
+    	'file_path' => dirname(__DIR__, 2) . '/storage/app.sqlite',
 		// MySQL Example:
 		// 'host'     => 'localhost',      // Database host (e.g., 'localhost', 'db.example.com')
 		// 'dbname'   => 'your_db_name',   // Database name (e.g., 'flightphp')

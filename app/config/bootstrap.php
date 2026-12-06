@@ -23,6 +23,13 @@ $app = Flight::app();
  */
 $config = require('config.php');
 
+// Sessions : démarrées avant Tracy, pour que les réglages du cookie
+// (HttpOnly, SameSite, Secure) soient bien appliqués.
+\app\utils\Session::start();
+
+// Fonctions utilitaires globales (e(), url(), status_label()...)
+require_once __DIR__ . $ds . '..' . $ds . 'utils' . $ds . 'helpers.php';
+
 /*
  * Load the services file.
  * A "service" is basically something special that you want to use in your app.
@@ -39,6 +46,9 @@ $config = require('config.php');
  * of a services container by registering classes to the Engine class.
  */ 
 require('services.php');
+
+// Pages d'erreur 403 / 404 / 500
+require(__DIR__ . $ds . '..' . $ds . 'log' . $ds . 'errors.php');
 
 // Whip out the ol' router and we'll pass that to the routes file
 $router = $app->router();

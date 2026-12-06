@@ -1,30 +1,65 @@
 <?php
 
-use app\controllers\ApiExampleController;
+use app\controllers\AdminController;
+use app\controllers\AuthController;
+use app\controllers\DashboardController;
+use app\controllers\HomeController;
+use app\controllers\ProfileController;
+use app\controllers\RequestController;
+use app\middlewares\AuthMiddleware;
+use app\middlewares\RoleMiddleware;
 use app\middlewares\SecurityHeadersMiddleware;
+use app\utils\Auth;
 use flight\Engine;
 use flight\net\Router;
 
-/** 
- * @var Router $router 
+/**
+ * @var Router $router
  * @var Engine $app
  */
 
-// This wraps all routes in the group with the SecurityHeadersMiddleware
-$router->group('', function(Router $router) use ($app) {
+// Toutes les routes passent par SecurityHeadersMiddleware
+$router->group('', function (Router $router) {
 
-	$router->get('/', function() use ($app) {
-		$app->render('welcome', [ 'message' => 'You are gonna do great things!' ]);
-	});
+    /* ------------------------- Routes publiques ------------------------- */
+    $router->get('/', [HomeController::class, 'index']);
 
-	$router->get('/hello-world/@name', function($name) {
-		echo '<h1>Hello world! Oh hey '.$name.'!</h1>';
-	});
+    $router->get('/login', [AuthController::class, 'showLogin']);
+    $router->post('/login', [AuthController::class, 'login']);
+    $router->get('/register', [AuthController::class, 'showRegister']);
+    $router->post('/register', [AuthController::class, 'register']);
+    $router->get('/forgot-password', [AuthController::class, 'showForgot']);
+    $router->post('/forgot-password', [AuthController::class, 'forgot']);
+    $router->get('/reset-password/@token', [AuthController::class, 'showReset']);
+    $router->post('/reset-password/@token', [AuthController::class, 'reset']);
 
-	$router->group('/api', function() use ($router) {
-		$router->get('/users', [ ApiExampleController::class, 'getUsers' ]);
-		$router->get('/users/@id:[0-9]', [ ApiExampleController::class, 'getUser' ]);
-		$router->post('/users/@id:[0-9]', [ ApiExampleController::class, 'updateUser' ]);
-	});
-	
-}, [ SecurityHeadersMiddleware::class ]);
+    /* ------------------ Routes privées (utilisateur connecté) ------------------ */
+    $router->group('', function (Router $router) {
+
+        $router->post('/logout', [AuthController::class, 'logout']);
+
+        $router->get('/dashboard', [DashboardController::class, 'index']);
+
+        // Demandes : "/requests/new" est déclarée avant "/requests/@id"
+        $router->get('/requests', [RequestController::class, 'index']);
+        $router->get('/requests/new', [RequestController::class, 'create']);
+        $router->post('/requests', [RequestController::class, 'store']);
+        $router->get('/requests/@id:[0-9]+', [RequestController::class, 'show']);
+        $router->get('/requests/@id:[0-9]+/edit', [RequestController::class, 'edit']);
+        $router->post('/requests/@id:[0-9]+/edit', [RequestController::class, 'update']);
+        $router->post('/requests/@id:[0-9]+/cancel', [RequestController::class, 'cancel']);
+
+        // Profil
+        $router->get('/profile', [ProfileController::class, 'show']);
+        $router->post('/profile', [ProfileController::class, 'update']);
+        $router->post('/profile/password', [ProfileController::class, 'updatePassword']);
+
+        /* ------------------------ Routes admin uniquement ------------------------ */
+        $router->group('/admin', function (Router $router) {
+            $router->get('/users', [AdminController::class, 'users']);
+            $router->get('/trash', [AdminController::class, 'trash']);
+        }, [new RoleMiddleware([Auth::ROLE_ADMIN])]);
+
+    }, [AuthMiddleware::class]);
+
+}, [SecurityHeadersMiddleware::class]);
