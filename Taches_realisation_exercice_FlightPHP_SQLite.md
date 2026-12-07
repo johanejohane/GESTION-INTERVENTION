@@ -3,18 +3,18 @@
 **Technologies :** Flight PHP · PHP · SQLite avec PDO_SQLITE\
 **Sujet associé :** `Exercice_FlightPHP_SQLite.pdf`
 
-> **Avancement : étapes 0, 1 et 2 terminées** (cases `[x]`). Une case est cochée quand
-> la tâche est livrée et testée. Quelques tâches des étapes 4, 5 et 13 ont été
-> faites en avance pendant l'étape 2 (voir les notes en italique). Les tâches non cochées
-> restent à faire.
+> **Avancement : étapes 0, 1, 2 et 3 terminées** (cases `[x]`). Une case est cochée quand
+> la tâche est livrée et testée. Quelques tâches des étapes 4, 5, 9 et 13 ont été
+> faites en avance (voir les notes en italique). Les tâches non cochées restent à faire.
 >
 > | Étape | Sujet | État |
 > |------:|-------|------|
 > | 0 | Préparation | ✅ terminée |
 > | 1 | Base de données SQLite | ✅ terminée (requêtes préparées à généraliser) |
 > | 2 | Structure Flight PHP | ✅ terminée |
-> | 3 | Authentification | ⏳ prochaine étape |
-> | 4 à 15 | Autorisation, navigation, formulaires, liste, détail, admin, suppression, tableau de bord, profil, retours, tests, livraison | ⬜ à faire |
+> | 3 | Authentification | ✅ terminée |
+> | 4 | Autorisation et sécurité | ⏳ prochaine étape (partiellement avancée) |
+> | 5 à 15 | Navigation, formulaires, liste, détail, admin, suppression, tableau de bord, profil, retours, tests, livraison | ⬜ à faire |
 
 Coche les tâches au fur et à mesure. Une fonctionnalité est terminée
 lorsque son cas normal, ses erreurs et ses contrôles d'autorisation ont
@@ -59,17 +59,17 @@ lorsque son cas normal, ses erreurs et ses contrôles d'autorisation ont
 
 ## 3. Authentification
 
--   [ ] Créer l'inscription et valider les champs côté serveur.
--   [ ] Vérifier l'unicité de l'e-mail.
--   [ ] Hacher les mots de passe avec `password_hash()`.
--   [ ] Créer la connexion avec `password_verify()`.
--   [ ] Utiliser un message générique en cas d'identifiants invalides.
--   [ ] Régénérer l'identifiant de session après connexion.
--   [ ] Implémenter la déconnexion.
--   [ ] Limiter les tentatives de connexion.
--   [ ] Ajouter la réinitialisation par jeton aléatoire, stocké haché et
+-   [x] Créer l'inscription et valider les champs côté serveur.
+-   [x] Vérifier l'unicité de l'e-mail.
+-   [x] Hacher les mots de passe avec `password_hash()`.
+-   [x] Créer la connexion avec `password_verify()`.
+-   [x] Utiliser un message générique en cas d'identifiants invalides.
+-   [x] Régénérer l'identifiant de session après connexion.
+-   [x] Implémenter la déconnexion.
+-   [x] Limiter les tentatives de connexion.
+-   [x] Ajouter la réinitialisation par jeton aléatoire, stocké haché et
     limité dans le temps.
--   [ ] Prévoir un mode de test local du jeton sans envoi réel d'e-mail.
+-   [x] Prévoir un mode de test local du jeton sans envoi réel d'e-mail.
 
 ## 4. Autorisation et sécurité
 
@@ -77,9 +77,9 @@ lorsque son cas normal, ses erreurs et ses contrôles d'autorisation ont
 -   [x] Créer les contrôles d'authentification et de rôle. *(middlewares faits à l'étape 2)*
 -   [ ] Protéger toutes les routes privées côté serveur.
 -   [ ] Vérifier la propriété d'une demande avant lecture/modification.
--   [ ] Interdire à l'utilisateur de modifier son rôle.
+-   [ ] Interdire à l'utilisateur de modifier son rôle. *(inscription faite à l'étape 3 ; reste le profil, étape 12)*
 -   [ ] Vérifier les permissions du technicien et de l'administrateur.
--   [ ] Ajouter une protection CSRF aux formulaires.
+-   [x] Ajouter une protection CSRF aux formulaires. *(fait à l'étape 3 : vérification automatique de toutes les requêtes POST ; chaque formulaire doit inclure `csrf_field()`)*
 -   [ ] Échapper les données affichées dans les vues.
 -   [x] Configurer les cookies de session (`HttpOnly`, `SameSite`, *(fait à l'étape 2)*
     `Secure` en HTTPS).
@@ -143,7 +143,7 @@ lorsque son cas normal, ses erreurs et ses contrôles d'autorisation ont
 -   [ ] Permettre à l'administrateur d'attribuer une demande.
 -   [ ] Créer la liste des utilisateurs pour l'administrateur.
 -   [ ] Permettre la gestion des comptes.
--   [ ] Empêcher la création d'un administrateur depuis l'inscription
+-   [x] Empêcher la création d'un administrateur depuis l'inscription *(fait à l'étape 3 : le champ `role` envoyé à l'inscription est ignoré, testé)*
     publique.
 -   [ ] Journaliser les actions importantes.
 
@@ -183,7 +183,7 @@ lorsque son cas normal, ses erreurs et ses contrôles d'autorisation ont
 ## 13. Retours utilisateur
 
 -   [x] Créer les messages flash de succès et d'erreur. *(mécanisme fait à l'étape 2, utilisé dans les étapes suivantes)*
--   [ ] Afficher les erreurs de validation près des champs.
+-   [ ] Afficher les erreurs de validation près des champs. *(fait pour les formulaires d'authentification, à reprendre pour les demandes)*
 -   [ ] Ajouter un indicateur de chargement.
 -   [ ] Désactiver le bouton pendant l'envoi.
 -   [ ] Ajouter les états vides.

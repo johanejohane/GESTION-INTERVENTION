@@ -12,7 +12,17 @@ abstract class BaseController
     {
         $this->app = $app;
     }
+        /** Valeur texte d'un champ POST (trim par défaut ; false pour les mots de passe). */
+    protected function post(string $key, bool $trim = true): string
+    {
+        $value = $_POST[$key] ?? '';
 
+        if (!is_string($value)) {
+            return '';
+        }
+
+        return $trim ? trim($value) : $value;
+    }
     /** Affiche une vue dans le layout commun. */
     protected function render(string $view, array $data = [], string $title = '', int $status = 200): void
     {

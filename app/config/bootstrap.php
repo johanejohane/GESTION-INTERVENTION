@@ -23,6 +23,10 @@ $app = Flight::app();
  */
 $config = require('config.php');
 
+// Réglages d'application accessibles partout (helpers app_env(), app_url()...)
+$app->set('app.env', $config['app']['env'] ?? 'development');
+$app->set('app.url', rtrim($config['app']['url'] ?? 'http://localhost:8000', '/'));
+
 // Sessions : démarrées avant Tracy, pour que les réglages du cookie
 // (HttpOnly, SameSite, Secure) soient bien appliqués.
 \app\utils\Session::start();
@@ -48,7 +52,7 @@ require_once __DIR__ . $ds . '..' . $ds . 'utils' . $ds . 'helpers.php';
 require('services.php');
 
 // Pages d'erreur 403 / 404 / 500
-require(__DIR__ . $ds . '..' . $ds . 'log' . $ds . 'errors.php');
+require(__DIR__ . $ds . '..' . $ds . 'utils' . $ds . 'errors.php');
 
 // Whip out the ol' router and we'll pass that to the routes file
 $router = $app->router();

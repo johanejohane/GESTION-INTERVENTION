@@ -1,10 +1,12 @@
 <?php
-namespace App\Controllers;
+
+namespace app\controllers;
+
 use app\models\RequestModel;
+use app\utils\Auth;
 use flight\Engine;
 
-
-Class RequestController extends BaseController
+class RequestController extends BaseController
 {
     private RequestModel $requestModel;
 
@@ -13,24 +15,41 @@ Class RequestController extends BaseController
         parent::__construct($app);
         $this->requestModel = new RequestModel();
     }
-     /** Liste des demandes (recherche, filtres, tri, pagination : étape 7). */
+
+    /** Liste des demandes (recherche, filtres, tri, pagination : étape 7). */
     public function index(): void
     {
-        $requests = $this->requestModel->getAllDemande();
-        $this->render('request/index', ['requests' => $requests], 'Liste des demandes');
+        // Un demandeur ne voit QUE ses propres demandes
+        $ownerId = Auth::hasRole(Auth::ROLE_DEMANDEUR) ? Auth::id() : null;
+
+        $requests = $this->requestModel->getAllDemande($ownerId);
+
+        $this->render('requests/index', ['requests' => $requests], 'Liste des demandes');
     }
 
-    public function show(int $id):void{
+    /** Détail d'une demande. */
+    public function show(int $id): void
+    {
         $request = $this->requestModel->getDemandeByID($id);
-        if(!$request){
+
+        if (!$request) {
             $this->notFound();
+            return;                       // sans return, le code continuait et plantait
         }
-        $this->render('request/show', ['request' => $request],  'Demande #' . $request['id']);
+
+        // Un demandeur ne doit jamais voir la demande d'un autre en changeant l'ID dans l'URL
+        if (Auth::hasRole(Auth::ROLE_DEMANDEUR) && (int) $request['user_id'] !== Auth::id()) {
+            $this->forbidden();
+            return;
+        }
+
+        $this->render('requests/show', ['request' => $request], 'Demande #' . $request['id']);
     }
-    //formulaire de creation de demande
+
+    /** Formulaire de création (étape 6). */
     public function create(): void
     {
-         $this->placeholder('Nouvelle demande', 6);
+        $this->placeholder('Nouvelle demande', 6);
     }
 
     /** Enregistrement d'une nouvelle demande (étape 6). */

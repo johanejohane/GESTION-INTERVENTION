@@ -59,6 +59,13 @@ final class Session
         session_regenerate_id(true);
     }
 
+        /** Vide la session et change d'identifiant (déconnexion). */
+    public static function clear(): void
+    {
+        $_SESSION = [];
+        session_regenerate_id(true);
+    }
+
     /** Détruit complètement la session (déconnexion). */
     public static function destroy(): void
     {
@@ -81,6 +88,7 @@ final class Session
         }
     }
 
+   
     /* ----------------------- Messages flash ----------------------- */
 
     /** @param string $type success | error | warning | info */

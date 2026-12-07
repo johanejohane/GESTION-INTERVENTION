@@ -27,6 +27,11 @@ class AuthMiddleware
             return;
         }
 
+        // Après connexion, on ramène l'utilisateur sur la page demandée (GET uniquement)
+        if (strtoupper((string) $this->app->request()->method) === 'GET') {
+            Session::set('intended', (string) $this->app->request()->url);
+        }
+
         Session::flash('error', 'Veuillez vous connecter pour accéder à cette page.');
         $this->app->redirect('/login');
         exit;

@@ -54,6 +54,7 @@ $flashLabels = ['success' => 'Succès', 'error' => 'Erreur', 'warning' => 'Atten
 
         <?php if ($user): ?>
             <form class="logout-form" method="post" action="<?= e(url('/logout')) ?>">
+                <?= csrf_field() ?>
                 <span class="user-info"><?= e($user['nom']) ?> (<?= e($user['role']) ?>)</span>
                 <button type="submit" class="btn btn-small">Déconnexion</button>
             </form>

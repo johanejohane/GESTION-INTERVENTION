@@ -72,6 +72,9 @@ return [
 	'app' => [
 		'name' => 'Gestion des interventions',
 		'env'  => $appEnv,
+		// URL publique de l'application (liens des e-mails de réinitialisation).
+		// Peut être imposée par la variable d'environnement APP_URL.
+		'url'  => getenv('APP_URL') ?: 'http://localhost:8000',
 	],
 
 	/**************************************

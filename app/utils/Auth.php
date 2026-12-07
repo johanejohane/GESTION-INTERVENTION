@@ -5,8 +5,7 @@ declare(strict_types=1);
 namespace app\utils;
 
 /**
- * État d'authentification et rôles.
- * (la connexion / déconnexion seront ajoutées à l'étape 3)
+ * État d'authentification, connexion / déconnexion et rôles.
  */
 final class Auth
 {
@@ -19,6 +18,26 @@ final class Auth
         self::ROLE_TECHNICIEN,
         self::ROLE_ADMIN,
     ];
+
+    /** Ouvre la session d'un utilisateur (ligne de la table users). */
+    public static function login(array $user): void
+    {
+        // Nouvel identifiant de session : empêche la fixation de session
+        Session::regenerate();
+        Csrf::regenerate();
+
+        Session::set('user', [
+            'id'    => (int) $user['id'],
+            'nom'   => $user['nom'],
+            'email' => $user['email'],
+            'role'  => $user['role'],
+        ]);
+    }
+
+    public static function logout(): void
+    {
+        Session::clear();
+    }
 
     /** Utilisateur connecté : ['id', 'nom', 'email', 'role'] ou null. */
     public static function user(): ?array

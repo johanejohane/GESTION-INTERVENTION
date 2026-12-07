@@ -90,3 +90,57 @@ if (!function_exists('format_date')) {
         return $timestamp === false ? '' : date('d/m/Y H:i', $timestamp);
     }
 }
+
+
+if (!function_exists('app_env')) {
+    /** Environnement courant : 'development' ou 'production'. */
+    function app_env(): string
+    {
+        return (string) (Flight::get('app.env') ?? 'development');
+    }
+}
+
+if (!function_exists('is_dev')) {
+    function is_dev(): bool
+    {
+        return app_env() === 'development';
+    }
+}
+
+if (!function_exists('app_url')) {
+    /** URL absolue basée sur app.url du config (jamais sur l'en-tête Host). */
+    function app_url(string $path = '/'): string
+    {
+        return rtrim((string) Flight::get('app.url'), '/') . '/' . ltrim($path, '/');
+    }
+}
+
+if (!function_exists('csrf_field')) {
+    /** Champ caché contenant le jeton CSRF : à mettre dans CHAQUE formulaire POST. */
+    function csrf_field(): string
+    {
+        return '<input type="hidden" name="_csrf" value="' . e(\app\utils\Csrf::token()) . '">';
+    }
+}
+
+if (!function_exists('field_error')) {
+    /** Message d'erreur affiché sous un champ de formulaire. */
+    function field_error(array $errors, string $field): string
+    {
+        if (!isset($errors[$field])) {
+            return '';
+        }
+
+        return '<p class="field-error" id="' . e($field) . '-error">' . e($errors[$field]) . '</p>';
+    }
+}
+
+if (!function_exists('field_attrs')) {
+    /** Attributs d'accessibilité d'un champ en erreur. */
+    function field_attrs(array $errors, string $field): string
+    {
+        return isset($errors[$field])
+            ? ' aria-invalid="true" aria-describedby="' . e($field) . '-error"'
+            : '';
+    }
+}
